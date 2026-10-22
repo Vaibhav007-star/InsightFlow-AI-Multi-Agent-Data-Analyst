@@ -1,0 +1,81 @@
+customer_id,customer_name,segment,country,region,state,city,postal_code,signup_date
+CG-10115,Darrin Hoffman,Corporate,United States,East,New York,New York City,10001,2023-01-06
+CG-10230,Sean Pawlan,Home Office,United States,Central,Illinois,Chicago,60601,2023-01-11
+CG-10345,Brosina Donatelli,Consumer,United States,South,North Carolina,Charlotte,28202,2023-01-16
+CG-10460,Andrew Burns,Corporate,United States,West,California,San Francisco,94103,2023-01-21
+CG-10575,Irene Collister,Home Office,United States,East,Pennsylvania,Philadelphia,19102,2023-01-26
+CG-10690,Harold Cacioppo,Consumer,United States,Central,Texas,Houston,77001,2023-01-31
+CG-10805,Pete Martin,Corporate,United States,South,Florida,Miami,33101,2023-02-05
+CG-10920,Alejandro Maxwell,Home Office,United States,West,Arizona,Phoenix,85001,2023-02-10
+CG-11035,Zuschuss Chen,Consumer,United States,East,New York,New York City,10001,2023-02-15
+CG-11150,Sandra Gute,Corporate,United States,Central,Minnesota,Minneapolis,55401,2023-02-20
+CG-11265,Emily Hoffman,Home Office,United States,South,Virginia,Richmond,23219,2023-02-25
+CG-11380,Eric Pawlan,Consumer,United States,West,California,Los Angeles,90001,2023-03-02
+CG-11495,Tracy Donatelli,Corporate,United States,East,New York,New York City,10001,2023-03-07
+CG-11610,Matt Burns,Home Office,United States,Central,Illinois,Chicago,60601,2023-03-12
+CG-11725,Gene Collister,Consumer,United States,South,Georgia,Atlanta,30301,2023-03-17
+CG-11840,Odella Cacioppo,Corporate,United States,West,California,San Francisco,94103,2023-03-22
+CG-11955,Lena Martin,Home Office,United States,East,New Jersey,Newark,07102,2023-03-27
+CG-12070,Becky Maxwell,Consumer,United States,Central,Minnesota,Minneapolis,55401,2023-04-01
+CG-12185,Karl Chen,Corporate,United States,South,Florida,Miami,33101,2023-04-06
+CG-12300,Tamara Gute,Home Office,United States,West,Arizona,Phoenix,85001,2023-04-11
+CG-12415,Greg Hoffman,Consumer,United States,East,Pennsylvania,Philadelphia,19102,2023-04-16
+CG-12530,Hunter Pawlan,Corporate,United States,Central,Minnesota,Minneapolis,55401,2023-04-21
+CG-12645,Natalie Donatelli,Home Office,United States,South,Virginia,Richmond,23219,2023-04-26
+CG-12760,Sanjit Burns,Consumer,United States,West,California,San Francisco,94103,2023-05-01
+CG-12875,Dan Collister,Corporate,United States,East,Ohio,Columbus,43215,2023-05-06
+CG-12990,Tom Cacioppo,Home Office,United States,Central,Minnesota,Minneapolis,55401,2023-05-11
+CG-13105,Maria Martin,Consumer,United States,South,North Carolina,Charlotte,28202,2023-05-16
+CG-13220,Rachel Maxwell,Corporate,United States,West,California,Los Angeles,90001,2023-05-21
+CG-13335,David Chen,Home Office,United States,East,Pennsylvania,Philadelphia,19102,2023-05-26
+CG-13450,Priya Gute,Consumer,United States,Central,Michigan,Detroit,48201,2023-05-31
+CG-13565,Liam Hoffman,Corporate,United States,South,North Carolina,Charlotte,28202,2023-06-05
+CG-13680,Sophia Pawlan,Home Office,United States,West,Washington,Seattle,98101,2023-06-10
+CG-13795,Noah Donatelli,Consumer,United States,East,Pennsylvania,Philadelphia,19102,2023-06-15
+CG-13910,Olivia Burns,Corporate,United States,Central,Texas,Houston,77001,2023-06-20
+CG-14025,Ethan Collister,Home Office,United States,South,North Carolina,Charlotte,28202,2023-06-25
+CG-14140,Ava Cacioppo,Consumer,United States,West,California,Los Angeles,90001,2023-06-30
+CG-14255,Claire Martin,Corporate,United States,East,New York,New York City,10001,2023-07-05
+CG-14370,Darrin Maxwell,Home Office,United States,Central,Michigan,Detroit,48201,2023-07-10
+CG-14485,Sean Chen,Consumer,United States,South,Florida,Miami,33101,2023-07-15
+CG-14600,Brosina Gute,Corporate,United States,West,Washington,Seattle,98101,2023-07-20
+CG-14715,Andrew Hoffman,Home Office,United States,East,Massachusetts,Boston,02108,2023-07-25
+CG-14830,Irene Pawlan,Consumer,United States,Central,Minnesota,Minneapolis,55401,2023-07-30
+CG-14945,Harold Donatelli,Corporate,United States,South,North Carolina,Charlotte,28202,2023-08-04
+CG-15060,Pete Burns,Home Office,United States,West,California,Los Angeles,90001,2023-08-09
+CG-15175,Alejandro Collister,Consumer,United States,East,Ohio,Columbus,43215,2023-08-14
+CG-15290,Zuschuss Cacioppo,Corporate,United States,Central,Minnesota,Minneapolis,55401,2023-08-19
+CG-15405,Sandra Martin,Home Office,United States,South,Florida,Miami,33101,2023-08-24
+CG-15520,Emily Maxwell,Consumer,United States,West,Colorado,Denver,80202,2023-08-29
+CG-15635,Eric Chen,Corporate,United States,East,New York,New York City,10001,2023-09-03
+CG-15750,Tracy Gute,Home Office,United States,Central,Minnesota,Minneapolis,55401,2023-09-08
+CG-15865,Matt Hoffman,Consumer,United States,South,North Carolina,Charlotte,28202,2023-09-13
+CG-15980,Gene Pawlan,Corporate,United States,West,Arizona,Phoenix,85001,2023-09-18
+CG-16095,Odella Donatelli,Home Office,United States,East,Massachusetts,Boston,02108,2023-09-23
+CG-16210,Lena Burns,Consumer,United States,Central,Minnesota,Minneapolis,55401,2023-09-28
+CG-16325,Becky Collister,Corporate,United States,South,Georgia,Atlanta,30301,2023-10-03
+CG-16440,Karl Cacioppo,Home Office,United States,West,California,Los Angeles,90001,2023-10-08
+CG-16555,Tamara Martin,Consumer,United States,East,New York,New York City,10001,2023-10-13
+CG-16670,Greg Maxwell,Corporate,United States,Central,Texas,Houston,77001,2023-10-18
+CG-16785,Hunter Chen,Home Office,United States,South,North Carolina,Charlotte,28202,2023-10-23
+CG-16900,Natalie Gute,Consumer,United States,West,California,Los Angeles,90001,2023-10-28
+CG-17015,Sanjit Hoffman,Corporate,United States,East,Pennsylvania,Philadelphia,19102,2023-11-02
+CG-17130,Dan Pawlan,Home Office,United States,Central,Illinois,Chicago,60601,2023-11-07
+CG-17245,Tom Donatelli,Consumer,United States,South,Virginia,Richmond,23219,2023-11-12
+CG-17360,Maria Burns,Corporate,United States,West,Washington,Seattle,98101,2023-11-17
+CG-17475,Rachel Collister,Home Office,United States,East,Ohio,Columbus,43215,2023-11-22
+CG-17590,David Cacioppo,Consumer,United States,Central,Texas,Dallas,75201,2023-11-27
+CG-17705,Priya Martin,Corporate,United States,South,Georgia,Atlanta,30301,2023-12-02
+CG-17820,Liam Maxwell,Home Office,United States,West,Washington,Seattle,98101,2023-12-07
+CG-17935,Sophia Chen,Consumer,United States,East,Massachusetts,Boston,02108,2023-12-12
+CG-18050,Noah Gute,Corporate,United States,Central,Texas,Houston,77001,2023-12-17
+CG-18165,Olivia Hoffman,Home Office,United States,South,North Carolina,Charlotte,28202,2023-12-22
+CG-18280,Ethan Pawlan,Consumer,United States,West,California,Los Angeles,90001,2023-12-27
+CG-18395,Ava Donatelli,Corporate,United States,East,New Jersey,Newark,07102,2024-01-01
+CG-18510,Claire Burns,Home Office,United States,Central,Texas,Houston,77001,2024-01-06
+CG-18625,Darrin Collister,Consumer,United States,South,Tennessee,Nashville,37201,2024-01-11
+CG-18740,Sean Cacioppo,Corporate,United States,West,California,San Francisco,94103,2024-01-16
+CG-18855,Brosina Martin,Home Office,United States,East,Pennsylvania,Philadelphia,19102,2024-01-21
+CG-18970,Andrew Maxwell,Consumer,United States,Central,Michigan,Detroit,48201,2024-01-26
+CG-19085,Irene Chen,Corporate,United States,South,Virginia,Richmond,23219,2024-01-31
+CG-19200,Harold Gute,Home Office,United States,West,Washington,Seattle,98101,2024-02-05

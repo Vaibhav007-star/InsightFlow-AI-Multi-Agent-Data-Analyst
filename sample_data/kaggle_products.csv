@@ -1,0 +1,19 @@
+product_id,category,sub_category,product_name,unit_cost,list_price
+TEC-PH-10002033,Technology,Phones,Apple iPhone 15 Pro Max,820.0,1199.0
+TEC-PH-10004521,Technology,Phones,Samsung Galaxy S24 Ultra,760.0,1099.0
+TEC-MA-10002412,Technology,Machines,Cisco TelePresence System EX90,3100.0,4499.0
+TEC-CO-10004722,Technology,Copiers,Canon imageCLASS 2200 Advanced Copier,2150.0,3499.99
+TEC-AC-10003033,Technology,Accessories,Logitech MX Master 3S Wireless Mouse,48.0,99.99
+TEC-AC-10001142,Technology,Accessories,Plantronics CS510 Over-the-Head Headset,165.0,299.99
+FUR-CH-10000454,Furniture,Chairs,HON 5400 Series Task Chairs for Big and Tall,490.0,700.98
+FUR-CH-10001215,Furniture,Chairs,Global Troy Executive Leather Low-Back Tilter,340.0,500.98
+FUR-TA-10000577,Furniture,Tables,Bretford CR4500 Series Slim Rectangular Table,680.0,957.58
+FUR-TA-10001539,Furniture,Tables,Chromcraft Bull-Nose Wood Oval Conference Tables,890.0,1188.0
+FUR-BO-10001798,Furniture,Bookcases,Bush Somerset Collection Bookcase,195.0,261.96
+FUR-FU-10001487,Furniture,Furnishings,Eldon Expressions Wood and Plastic Desk Accessories,22.0,48.8
+OFF-BI-10003527,Office Supplies,Binders,Fellowes PB500 Electric Punch Plastic Comb Binding Machine,690.0,1270.99
+OFF-BI-10001524,Office Supplies,Binders,GBC DocuBind TL300 Electric Binding System,480.0,895.99
+OFF-ST-10000760,Office Supplies,Storage,Sauder Classic Bookcase Storage Cabinet,240.0,449.99
+OFF-AP-10002892,Office Supplies,Appliances,Belkin F5C206VTEL 6 Outlet Surge,52.0,114.9
+OFF-PA-10002365,Office Supplies,Paper,Xerox 1967 Premium Multipurpose Paper Case,24.0,58.0
+OFF-AR-10002833,Office Supplies,Art,Newell 322 Fine Point Permanent Markers,8.5,19.99

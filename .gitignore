@@ -1,0 +1,23 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets (NEVER commit real credentials)
+.env
+.env.local
+
+# Node / Frontend build
+node_modules/
+frontend/dist/
+
+# Runtime uploads
+sample_data/uploads/
+*.log
+.DS_Store
