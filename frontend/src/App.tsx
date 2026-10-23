@@ -16,6 +16,9 @@ import {
   Mic,
   MicOff,
   FileText,
+  Server,
+  Wifi,
+  WifiOff,
 } from 'lucide-react';
 import {
   AnalyticalReportOutput,
@@ -32,9 +35,13 @@ import {
   fetchHistory,
   fetchObservability,
   fetchSavedAnalyses,
+  getApiBase,
+  isDemoMode,
   resetSessionContext,
   runEvaluationSuite,
   saveAnalysis,
+  setApiBase,
+  setDemoMode,
   uploadDatasetFile,
 } from './services/api';
 import { NavTab, Sidebar } from './components/Sidebar';
@@ -96,6 +103,11 @@ export function App() {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
+  const [isLiveConnected, setIsLiveConnected] = useState(false);
+  const [customApiBase, setCustomApiBaseState] = useState(() => getApiBase());
+  const [demoActive, setDemoActive] = useState(() => isDemoMode());
+  const [testingConnection, setTestingConnection] = useState(false);
+
   useEffect(() => {
     async function init() {
       try {
@@ -103,6 +115,7 @@ export function App() {
         setSuggestedQuestions(health.suggested_questions || []);
         setAiStatus(health.ai_status);
         setDatasets(dsList);
+        setIsLiveConnected(health.status === 'healthy' && !isDemoMode());
         if (dsList.length > 0) {
           const initialId = dsList[0].dataset_id;
           setSelectedDatasetId(initialId);
@@ -122,6 +135,39 @@ export function App() {
     }
     init();
   }, []);
+
+  const handleTestConnection = async () => {
+    setTestingConnection(true);
+    setErrorBanner(null);
+    try {
+      setApiBase(customApiBase);
+      setDemoMode(false);
+      setDemoActive(false);
+      const health = await fetchHealth();
+      if (health.status === 'healthy') {
+        setIsLiveConnected(true);
+        setNotification('Backend connected successfully! All agents operational.');
+        const dsList = await fetchDatasets();
+        setDatasets(dsList);
+      } else {
+        setIsLiveConnected(false);
+        setErrorBanner('Backend returned unexpected status.');
+      }
+    } catch (e: any) {
+      setIsLiveConnected(false);
+      setErrorBanner(`Connection test failed: ${e.message}`);
+    } finally {
+      setTestingConnection(false);
+    }
+  };
+
+  const handleToggleDemo = () => {
+    const next = !demoActive;
+    setDemoActive(next);
+    setDemoMode(next);
+    setIsLiveConnected(!next);
+    setNotification(next ? 'Switched to Interactive Demo Mode' : 'Switched to Live API Mode');
+  };
 
   const handleSelectDataset = async (datasetId: string) => {
     setSelectedDatasetId(datasetId);
@@ -367,6 +413,19 @@ export function App() {
                 </option>
               ))}
             </select>
+
+            <button
+              onClick={() => setActiveTab('settings')}
+              title="Click to configure backend connection settings"
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition shadow-sm ${
+                isLiveConnected
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                  : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full ${isLiveConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+              <span>{isLiveConnected ? 'Live API Connected' : 'Interactive Demo Mode'}</span>
+            </button>
 
             <button
               onClick={() => setIsForecastOpen(true)}
@@ -906,31 +965,90 @@ export function App() {
 
         {/* TAB 7: SETTINGS */}
         {activeTab === 'settings' && (
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold text-sm">Strict Local-Only Privacy Mode</h3>
-                <p className="text-xs text-slate-500">
-                  When enabled, all question understanding, Text-to-SQL compilation, and statistical
-                  insights execute 100% locally without calling the external Gemini API.
-                </p>
+          <div className="space-y-6">
+            {/* Backend Connection Card */}
+            <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold text-sm flex items-center gap-2">
+                    <Server className="w-4 h-4 text-indigo-600" />
+                    <span>FastAPI Backend & Serverless API Connection</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Configure the API endpoint used by InsightFlow AI. By default, it targets the relative <code>/api</code> route on Vercel or your local FastAPI server.
+                  </p>
+                </div>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
+                  isLiveConnected
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+                }`}>
+                  <span className={`w-2 h-2 rounded-full ${isLiveConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+                  <span>{isLiveConnected ? 'Live Connection Active' : 'Offline / Demo Mode'}</span>
+                </div>
               </div>
-              <input
-                type="checkbox"
-                checked={localOnlyMode}
-                onChange={(e) => setLocalOnlyMode(e.target.checked)}
-                className="w-5 h-5 accent-indigo-600"
-              />
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <input
+                  type="text"
+                  value={customApiBase}
+                  onChange={(e) => setCustomApiBaseState(e.target.value)}
+                  placeholder="e.g. /api or http://localhost:8000/api"
+                  className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono"
+                />
+                <button
+                  onClick={handleTestConnection}
+                  disabled={testingConnection}
+                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition disabled:opacity-60 flex items-center justify-center gap-1.5"
+                >
+                  <Wifi className="w-3.5 h-3.5" />
+                  <span>{testingConnection ? 'Testing...' : 'Test & Connect'}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setCustomApiBaseState('/api');
+                    setApiBase('/api');
+                    handleTestConnection();
+                  }}
+                  className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                >
+                  Reset to Default
+                </button>
+                <button
+                  onClick={handleToggleDemo}
+                  className="px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-medium hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition"
+                >
+                  {demoActive ? 'Switch to Live Mode' : 'Force Demo Mode'}
+                </button>
+              </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 text-xs space-y-2">
-              <div className="font-semibold">Database Security Policy (Active & Enforced)</div>
-              <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
-                <li>SQLite connections use strictly read-only URI mode (?mode=ro) and PRAGMA query_only=ON.</li>
-                <li>DDL/DML statements (INSERT, UPDATE, DELETE, DROP, ALTER, ATTACH, PRAGMA) are blocked.</li>
-                <li>Stacked SQL statements, block comments, and catalog extraction queries are rejected.</li>
-                <li>Instruction-level execution timeout and maximum row limits are enforced on every query.</li>
-              </ul>
+            <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold text-sm">Strict Local-Only Privacy Mode</h3>
+                  <p className="text-xs text-slate-500">
+                    When enabled, all question understanding, Text-to-SQL compilation, and statistical
+                    insights execute 100% locally without calling the external Gemini API.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={localOnlyMode}
+                  onChange={(e) => setLocalOnlyMode(e.target.checked)}
+                  className="w-5 h-5 accent-indigo-600"
+                />
+              </div>
+
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 text-xs space-y-2">
+                <div className="font-semibold">Database Security Policy (Active & Enforced)</div>
+                <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                  <li>SQLite connections use strictly read-only URI mode (?mode=ro) and PRAGMA query_only=ON.</li>
+                  <li>DDL/DML statements (INSERT, UPDATE, DELETE, DROP, ALTER, ATTACH, PRAGMA) are blocked.</li>
+                  <li>Stacked SQL statements, block comments, and catalog extraction queries are rejected.</li>
+                  <li>Instruction-level execution timeout and maximum row limits are enforced on every query.</li>
+                </ul>
+              </div>
             </div>
           </div>
         )}

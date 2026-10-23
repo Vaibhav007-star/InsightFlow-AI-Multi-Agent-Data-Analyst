@@ -22,7 +22,7 @@ from app.models.schemas import (
 )
 from app.orchestration.orchestrator import orchestrator
 
-router = APIRouter(prefix="/api")
+router = APIRouter()
 
 SUGGESTED_QUESTIONS = [
     "What is our total revenue?",
