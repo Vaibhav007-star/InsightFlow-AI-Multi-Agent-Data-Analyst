@@ -1,5 +1,12 @@
 # InsightFlow AI — Multi-Agent Data Analyst
 
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Demo-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://insightflow-ai-beta-bice.vercel.app)
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Gemini 2.5](https://img.shields.io/badge/Gemini%202.5%20Flash-8E75C2?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
+
+> 🌐 **Live Web Application**: [https://insightflow-ai-beta-bice.vercel.app](https://insightflow-ai-beta-bice.vercel.app)
+
 **InsightFlow AI** is a production-oriented, multi-agent Natural Language to SQL (NL2SQL), interactive visualization, and business intelligence platform. It enables users to ask analytical questions in plain English against relational databases, CSVs, and Excel workbooks, automatically converting questions into validated read-only SQL queries, executing them with strict security guardrails, computing statistical insights, and rendering interactive Recharts visualizations.
 
 ---
