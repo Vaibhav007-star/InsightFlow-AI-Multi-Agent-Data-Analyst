@@ -66,6 +66,53 @@ class DatabaseManager:
                 ),
             }
 
+        extra_real_datasets = [
+            {
+                "dataset_id": "real_us_superstore",
+                "filename": "real_us_superstore.db",
+                "name": "US Superstore Retail (Real 10,800-Row Dataset)",
+                "source_url": "https://raw.githubusercontent.com/leonism/sample-superstore/master/data/superstore.csv",
+                "description": (
+                    "Real-world US Superstore order transactions (10,800 rows) across regions, states, "
+                    "categories, sub-categories, customer segments, discounts, sales, and profit."
+                ),
+            },
+            {
+                "dataset_id": "real_aapl_financials",
+                "filename": "real_aapl_financials.db",
+                "name": "Apple (AAPL) Market & Volume Financials (Real Dataset)",
+                "source_url": "https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv",
+                "description": (
+                    "Real historical Apple Inc. (AAPL) daily OHLCV stock market data (506 trading days) "
+                    "with moving averages, Bollinger bands, and trading direction."
+                ),
+            },
+            {
+                "dataset_id": "real_global_gapminder",
+                "filename": "real_global_gapminder.db",
+                "name": "Global Economy & Life Expectancy — Gapminder (Real Dataset)",
+                "source_url": "https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv",
+                "description": (
+                    "Real Gapminder socio-economic indicators (1,704 rows) covering 142 countries across "
+                    "5 continents: population, life expectancy, GDP per capita, and total GDP."
+                ),
+            },
+        ]
+
+        for ds in extra_real_datasets:
+            db_file = settings.sample_data_dir / ds["filename"]
+            if db_file.exists():
+                staged = self._stage_sqlite_to_temp(db_file, ds["dataset_id"])
+                self._datasets[ds["dataset_id"]] = {
+                    "dataset_id": ds["dataset_id"],
+                    "name": ds["name"],
+                    "source_type": "sqlite",
+                    "source_url": ds["source_url"],
+                    "file_path": str(db_file),
+                    "runtime_db_path": str(staged),
+                    "description": ds["description"],
+                }
+
     def list_datasets(self) -> List[Dict[str, Any]]:
         return [
             {

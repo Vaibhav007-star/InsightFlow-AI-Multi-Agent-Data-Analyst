@@ -28,13 +28,40 @@ class ForecastingEngine:
         cur = conn.cursor()
 
         # Check available tables and time column
-        cur.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
         tables = [r[0] for r in cur.fetchall()]
-        source_table = "superstore_sales" if "superstore_sales" in tables else "orders" if "orders" in tables else tables[0]
+        source_table = (
+            "superstore_sales" if "superstore_sales" in tables
+            else "superstore_orders" if "superstore_orders" in tables
+            else "orders" if "orders" in tables
+            else tables[0]
+        )
+
+        # Auto-resolve time_dim and metric if the dataset uses different column names
+        cols_info = cur.execute(f'PRAGMA table_info("{source_table}")').fetchall()
+        col_names = [r[1] for r in cols_info]
+        if time_dim not in col_names:
+            for candidate in ("order_month", "month", "date", "order_date", "year", "period"):
+                if candidate in col_names:
+                    time_dim = candidate
+                    break
+        if metric not in col_names:
+            for candidate in ("sales", "aapl_close", "total_gdp", "gdppercap", "profit", "revenue"):
+                if candidate in col_names:
+                    metric = candidate
+                    break
+            else:
+                numeric_candidates = [
+                    r[1] for r in cols_info
+                    if any(t in (r[2] or "").upper() for t in ("REAL", "FLOAT", "INT", "NUM"))
+                    and not r[1].lower().endswith(("id", "year", "code"))
+                ]
+                if numeric_candidates:
+                    metric = numeric_candidates[0]
 
         sql = f"""
             SELECT {time_dim} AS period, ROUND(SUM({metric}), 2) AS value
-            FROM {source_table}
+            FROM "{source_table}"
             WHERE {time_dim} IS NOT NULL AND {metric} IS NOT NULL
             GROUP BY {time_dim}
             ORDER BY {time_dim} ASC

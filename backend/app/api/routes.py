@@ -8,6 +8,7 @@ from fastapi.responses import StreamingResponse
 from app.agents.schema_discovery import schema_discovery_agent
 from app.analytics.evaluator import run_evaluation_suite
 from app.analytics.forecasting import forecasting_engine, simulation_engine
+from app.analytics.overview import build_dataset_overview, get_dataset_preview
 from app.core.config import settings
 from app.core.gemini_client import gemini_client
 from app.database.manager import DataIngestionError, db_manager
@@ -57,6 +58,22 @@ def list_datasets() -> Dict[str, Any]:
 def get_dataset_schema(dataset_id: str, refresh: bool = Query(False)) -> Any:
     try:
         return schema_discovery_agent.discover(dataset_id=dataset_id, force_refresh=refresh)
+    except DataIngestionError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/datasets/{dataset_id}/overview")
+def get_dataset_overview(dataset_id: str) -> Dict[str, Any]:
+    try:
+        return build_dataset_overview(dataset_id=dataset_id)
+    except DataIngestionError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/datasets/{dataset_id}/preview")
+def preview_dataset(dataset_id: str, limit: int = Query(12, ge=1, le=100)) -> Dict[str, Any]:
+    try:
+        return get_dataset_preview(dataset_id=dataset_id, limit=limit)
     except DataIngestionError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 

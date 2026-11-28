@@ -52,6 +52,7 @@ import { DataQualityPanel } from './components/DataQualityPanel';
 import { ForecastModal } from './components/ForecastModal';
 import { SimulationModal } from './components/SimulationModal';
 import { PinnedDashboard } from './components/PinnedDashboard';
+import { ExecutiveDashboard } from './components/ExecutiveDashboard';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('ask');
@@ -169,12 +170,37 @@ export function App() {
     setNotification(next ? 'Switched to Interactive Demo Mode' : 'Switched to Live API Mode');
   };
 
+  const DATASET_SUGGESTIONS: Record<string, string[]> = {
+    real_us_superstore: [
+      'What is our total sales and profit?',
+      'Which regions generated the most sales?',
+      'Show monthly sales trend over time.',
+      'Which sub-categories have the highest profit?',
+      'Compare sales by customer segment.',
+    ],
+    real_aapl_financials: [
+      'Show monthly average aapl_close over time.',
+      'What is the highest aapl_high and lowest aapl_low?',
+      'Compare aapl_volume by direction.',
+      'Show relationship between aapl_volume and aapl_close.',
+    ],
+    real_global_gapminder: [
+      'Which continents have the highest average gdppercap?',
+      'Show average lifeexp by year over time.',
+      'Top 10 countries by total_gdp.',
+      'Show relationship between gdppercap and lifeexp.',
+    ],
+  };
+
   const handleSelectDataset = async (datasetId: string) => {
     setSelectedDatasetId(datasetId);
     setErrorBanner(null);
     try {
       const sc = await fetchDatasetSchema(datasetId);
       setSchema(sc);
+      if (DATASET_SUGGESTIONS[datasetId]) {
+        setSuggestedQuestions(DATASET_SUGGESTIONS[datasetId]);
+      }
       setNotification(`Switched active dataset to ${sc.dataset_name}`);
     } catch (err: any) {
       setErrorBanner(err.message);
@@ -747,45 +773,23 @@ export function App() {
 
         {/* TAB 2: EXECUTIVE DASHBOARD */}
         {activeTab === 'dashboard' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="text-xs text-slate-500">Total Tables in Active Source</div>
-                <div className="text-2xl font-bold mt-1">{schema?.tables.length || 0}</div>
-              </div>
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="text-xs text-slate-500">Total Records Across Tables</div>
-                <div className="text-2xl font-bold mt-1">
-                  {(schema?.tables.reduce((acc, t) => acc + t.row_count, 0) || 0).toLocaleString()}
-                </div>
-              </div>
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="text-xs text-slate-500">Schema Quality Score</div>
-                <div className="text-2xl font-bold text-emerald-600 mt-1">
-                  {schema?.overall_quality_score ?? 100}%
-                </div>
-              </div>
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="text-xs text-slate-500">Relational Joins Discovered</div>
-                <div className="text-2xl font-bold text-indigo-600 mt-1">
-                  {schema?.relationships.length || 0}
-                </div>
-              </div>
-            </div>
-
-            {/* Pinned Executive Dashboard Canvas */}
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-              <PinnedDashboard
-                pinnedReports={pinnedReports}
-                onUnpin={handleUnpinReport}
-                onExportReport={handleExportExecutiveDossier}
-              />
-            </div>
-          </div>
+          <ExecutiveDashboard
+            datasetId={selectedDatasetId}
+            schema={schema}
+            pinnedReports={pinnedReports}
+            onUnpin={handleUnpinReport}
+            onExportReport={handleExportExecutiveDossier}
+            onAskQuestion={(q) => {
+              setActiveTab('ask');
+              handleAsk(q);
+            }}
+          />
         )}
 
         {/* TAB 3: DATA SOURCES & SCHEMA */}
-        {activeTab === 'datasources' && <DataQualityPanel schema={schema} />}
+        {activeTab === 'datasources' && (
+          <DataQualityPanel schema={schema} onUploadFile={handleFileUpload} />
+        )}
 
         {/* TAB 4: QUERY HISTORY */}
         {activeTab === 'history' && (
@@ -802,7 +806,14 @@ export function App() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {historyList.map((item) => (
+                {historyList.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 px-4 text-center text-slate-500">
+                      No queries executed in this session yet. Ask a question in the workspace to see the live audit trail.
+                    </td>
+                  </tr>
+                ) : (
+                  historyList.map((item) => (
                   <tr key={item.id}>
                     <td className="py-2.5 px-4 font-mono text-slate-500">{item.timestamp}</td>
                     <td className="py-2.5 px-4 font-medium">{item.question}</td>
@@ -831,7 +842,8 @@ export function App() {
                       </button>
                     </td>
                   </tr>
-                ))}
+                ))
+                )}
               </tbody>
             </table>
           </div>
@@ -866,6 +878,17 @@ export function App() {
                   <pre className="p-2.5 rounded bg-slate-950 text-emerald-400 font-mono text-[11px] overflow-x-auto">
                     {item.sql_query}
                   </pre>
+                  <div className="pt-1 flex justify-end">
+                    <button
+                      onClick={() => {
+                        setActiveTab('ask');
+                        handleAsk(item.question);
+                      }}
+                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      Re-run in Workspace →
+                    </button>
+                  </div>
                 </div>
               ))
             )}
@@ -958,6 +981,45 @@ export function App() {
                     </div>
                   </div>
                 </div>
+
+                {Array.isArray(evalResult.results) && evalResult.results.length > 0 && (
+                  <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                          <th className="py-2.5 px-3">Scenario ID</th>
+                          <th className="py-2.5 px-3">Question</th>
+                          <th className="py-2.5 px-3">Expected</th>
+                          <th className="py-2.5 px-3">Actual</th>
+                          <th className="py-2.5 px-3">Verdict</th>
+                          <th className="py-2.5 px-3 text-right">Latency</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {evalResult.results.map((r: any, idx: number) => (
+                          <tr key={r.id || idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                            <td className="py-2 px-3 font-mono text-slate-500">{r.id}</td>
+                            <td className="py-2 px-3 font-medium text-slate-900 dark:text-slate-100">{r.question}</td>
+                            <td className="py-2 px-3 font-mono">{r.expected_status}</td>
+                            <td className="py-2 px-3 font-mono">{r.actual_status}</td>
+                            <td className="py-2 px-3">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                  r.passed
+                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                    : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                                }`}
+                              >
+                                {r.passed ? 'PASSED' : 'FAILED'}
+                              </span>
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono">{r.duration_ms ?? '-'} ms</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             )}
           </div>

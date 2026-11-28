@@ -96,6 +96,20 @@ export async function fetchDatasetSchema(datasetId: string): Promise<SchemaDisco
   return safeJson(res);
 }
 
+export async function fetchDatasetOverview(datasetId: string): Promise<any> {
+  const base = getApiBase();
+  const res = await fetch(`${base}/datasets/${encodeURIComponent(datasetId)}/overview`);
+  if (!res.ok) throw new Error(`Failed to load overview for ${datasetId}`);
+  return safeJson(res);
+}
+
+export async function fetchDatasetPreview(datasetId: string, limit = 12): Promise<any> {
+  const base = getApiBase();
+  const res = await fetch(`${base}/datasets/${encodeURIComponent(datasetId)}/preview?limit=${limit}`);
+  if (!res.ok) throw new Error(`Failed to load preview for ${datasetId}`);
+  return safeJson(res);
+}
+
 export async function uploadDatasetFile(file: File): Promise<{ dataset: DatasetItem; schema: SchemaDiscoveryOutput }> {
   const base = getApiBase();
   const form = new FormData();
